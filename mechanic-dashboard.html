@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YSE | Mechanic Dashboard</title>
+  <meta name="description" content="Mechanic dashboard for open breakdown requests and service completion management." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="mechanic-dashboard">
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">YSE</span>
+        <span class="brand-subtitle">Your Service Ecosystem</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html#home">Home</a>
+        <a href="request-help.html">Request Help</a>
+        <a href="mechanic-dashboard.html">Dashboard</a>
+        <a id="headerLogout" class="button button-secondary" href="#">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content dashboard-shell">
+    <section class="page-hero small-hero">
+      <div class="container">
+        <h1>Mechanic Dashboard</h1>
+        <p>Manage incoming requests, accept jobs, update service progress, and complete roadside work.</p>
+      </div>
+    </section>
+
+    <section class="container dashboard-grid reveal">
+      <aside class="dashboard-nav">
+        <button class="dashboard-link active" data-target="openRequestsSection">Open Requests</button>
+        <button class="dashboard-link" data-target="acceptedJobsSection">Accepted Jobs</button>
+        <button class="dashboard-link" data-target="completeServiceSection">Service update</button>
+        <button class="dashboard-link" data-target="mechanicProfileSection">Profile</button>
+      </aside>
+
+      <div class="dashboard-content">
+        <div class="panel-card panel-note">
+          <p>YSE is currently in pilot phase. No platform charges are collected from users or mechanics. Users pay labour and spare-part costs directly. YSE records service details to improve trust, transparency, and service quality.</p>
+        </div>
+
+        <section class="panel-card" id="openRequestsSection">
+          <h2>Open breakdown requests</h2>
+          <div id="openRequestsList"></div>
+        </section>
+
+        <section class="panel-card hidden" id="acceptedJobsSection">
+          <h2>Your accepted jobs</h2>
+          <div id="acceptedJobsList"></div>
+        </section>
+
+        <section class="panel-card hidden" id="mechanicProfileSection">
+          <h2>Mechanic profile</h2>
+          <div class="profile-card mechanic-card">
+            <p><strong id="mechanicName">Name</strong></p>
+            <p><span id="mechanicGarage">Garage name</span></p>
+            <p><span id="mechanicArea">Service area</span></p>
+            <p><span id="mechanicExperience">Experience</span></p>
+            <p><span id="mechanicAvailability">Roadside available</span></p>
+            <p><span id="mechanicSkills">Skills</span></p>
+          </div>
+        </section>
+
+        <section class="panel-card hidden" id="completeServiceSection">
+          <h2>Complete service work</h2>
+          <form id="mechanicServiceForm" class="form-grid" novalidate>
+            <div class="form-group full-width">
+              <label for="serviceRequestId">Request ID</label>
+              <select id="serviceRequestId" name="requestId" required></select>
+            </div>
+            <div class="form-group full-width">
+              <label for="serviceParts">Parts used</label>
+              <textarea id="serviceParts" name="partsUsed" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="serviceLabour">Labour charge</label>
+              <input type="number" id="serviceLabour" name="labourCharge" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="serviceStatus">Update status</label>
+              <select id="serviceStatus" name="status" required>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="serviceDateTime">Date / time completed</label>
+              <input type="datetime-local" id="serviceDateTime" name="completedAt" />
+            </div>
+            <div class="form-group full-width">
+              <label for="serviceNotes">Service notes</label>
+              <textarea id="serviceNotes" name="serviceNotes" rows="4"></textarea>
+            </div>
+            <div class="form-group full-width form-actions">
+              <button type="submit" class="button button-primary">Save Service Update</button>
+              <p class="form-note">Save work details locally so the rider service record stays current.</p>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>YSE • Your Service Ecosystem</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="auth.html">Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

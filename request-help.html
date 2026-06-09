@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Request Assistance | YSE</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="request-help">
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">YSE</span>
+        <span class="brand-subtitle">Your Service Ecosystem</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#how-it-works">How It Works</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="button button-primary" href="request-help.html">Request Assistance</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="page-hero small-hero">
+      <div class="container">
+        <h1>Request Assistance</h1>
+        <p>Submit your roadside request and get connected with a nearby YSE mechanic.</p>
+      </div>
+    </section>
+
+    <section class="container form-panel reveal">
+      <div class="alert hidden" id="requestAccessNotice"></div>
+      <form id="breakdownForm" class="form-grid hidden" novalidate>
+        <div class="form-group">
+          <label for="requestUserName">Full name</label>
+          <input type="text" id="requestUserName" name="userName" readonly />
+        </div>
+        <div class="form-group">
+          <label for="requestPhone">Phone number</label>
+          <input type="tel" id="requestPhone" name="phone" readonly />
+        </div>
+        <div class="form-group">
+          <label for="requestBikeModel">Bike model</label>
+          <input type="text" id="requestBikeModel" name="bikeModel" readonly />
+        </div>
+        <div class="form-group">
+          <label for="requestVehicleNumber">Vehicle number</label>
+          <input type="text" id="requestVehicleNumber" name="vehicleNumber" />
+        </div>
+        <div class="form-group full-width">
+          <label for="requestLocation">Current location link</label>
+          <input type="url" id="requestLocation" name="location" placeholder="https://maps.app.goo.gl/..." required />
+        </div>
+        <div class="form-group">
+          <label for="requestArea">Area</label>
+          <input type="text" id="requestArea" name="area" required />
+        </div>
+        <div class="form-group">
+          <label for="requestIssueType">Issue type</label>
+          <select id="requestIssueType" name="issueType" required>
+            <option value="">Select issue</option>
+            <option value="Puncture">Puncture</option>
+            <option value="Battery issue">Battery issue</option>
+            <option value="Engine issue">Engine issue</option>
+            <option value="Cable issue">Cable issue</option>
+            <option value="Brake issue">Brake issue</option>
+            <option value="Chain issue">Chain issue</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group full-width">
+          <label for="requestDescription">Description</label>
+          <textarea id="requestDescription" name="description" rows="5" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="requestUrgency">Urgency</label>
+          <select id="requestUrgency" name="urgency" required>
+            <option value="">Select urgency</option>
+            <option value="Immediate">Immediate</option>
+            <option value="Within 1 hour">Within 1 hour</option>
+            <option value="Later today">Later today</option>
+          </select>
+        </div>
+        <div class="form-group full-width form-actions">
+          <button type="submit" class="button button-primary">Submit Request</button>
+          <p class="form-note">Requests are stored locally for this pilot demo.</p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>YSE • Your Service Ecosystem</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

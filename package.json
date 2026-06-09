@@ -1,0 +1,11 @@
+{
+  "name": "yse-landing",
+  "version": "1.0.0",
+  "description": "Local startup landing page server for YSE",
+  "main": "serve.js",
+  "scripts": {
+    "start": "node serve.js"
+  },
+  "author": "",
+  "license": "MIT"
+}

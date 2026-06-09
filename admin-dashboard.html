@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YSE | Admin Dashboard</title>
+  <meta name="description" content="Admin dashboard for YSE pilot metrics, records, and manual mechanic assignment." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="admin-dashboard">
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">YSE</span>
+        <span class="brand-subtitle">Your Service Ecosystem</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html#home">Home</a>
+        <a href="admin-dashboard.html">Admin</a>
+        <a id="headerLogout" class="button button-secondary" href="#">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content dashboard-shell">
+    <section class="page-hero small-hero">
+      <div class="container">
+        <h1>Admin Dashboard</h1>
+        <p>Monitor pilot performance, review users and mechanics, and assign service engineers directly.</p>
+      </div>
+    </section>
+
+    <section class="container dashboard-grid reveal">
+      <aside class="dashboard-nav">
+        <button class="dashboard-link active" data-target="metricsSection">Metrics</button>
+        <button class="dashboard-link" data-target="recordsSection">Records</button>
+        <button class="dashboard-link" data-target="assignSection">Assign Mechanic</button>
+      </aside>
+
+      <div class="dashboard-content">
+        <div class="panel-card panel-note">
+          <p>YSE is currently in pilot phase. No platform charges are collected from users or mechanics. Users pay labour and spare-part costs directly. YSE records service details to improve trust, transparency, and service quality.</p>
+        </div>
+
+        <section class="panel-card" id="metricsSection">
+          <div class="metric-grid">
+            <div class="metric-card">
+              <span>Total users</span>
+              <strong id="adminTotalUsers">0</strong>
+            </div>
+            <div class="metric-card">
+              <span>Total mechanics</span>
+              <strong id="adminTotalMechanics">0</strong>
+            </div>
+            <div class="metric-card">
+              <span>Total requests</span>
+              <strong id="adminTotalRequests">0</strong>
+            </div>
+            <div class="metric-card">
+              <span>Pending requests</span>
+              <strong id="adminPendingRequests">0</strong>
+            </div>
+            <div class="metric-card">
+              <span>Completed services</span>
+              <strong id="adminCompletedRequests">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-card hidden" id="recordsSection">
+          <h2>All records</h2>
+          <div class="record-section">
+            <h3>Users</h3>
+            <div id="adminUsersTable"></div>
+          </div>
+          <div class="record-section">
+            <h3>Mechanics</h3>
+            <div id="adminMechanicsTable"></div>
+          </div>
+          <div class="record-section">
+            <h3>Requests</h3>
+            <div id="adminRequestsTable"></div>
+          </div>
+        </section>
+
+        <section class="panel-card hidden" id="assignSection">
+          <h2>Assign mechanic to request</h2>
+          <form id="assignMechanicForm" class="form-grid" novalidate>
+            <div class="form-group full-width">
+              <label for="assignRequestId">Pending request</label>
+              <select id="assignRequestId" name="requestId" required></select>
+            </div>
+            <div class="form-group full-width">
+              <label for="assignMechanicId">Mechanic</label>
+              <select id="assignMechanicId" name="mechanicId" required></select>
+            </div>
+            <div class="form-group full-width form-actions">
+              <button type="submit" class="button button-primary">Assign Mechanic</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>YSE • Your Service Ecosystem</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="auth.html">Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

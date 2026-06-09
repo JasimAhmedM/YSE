@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YSE | Login & Signup</title>
+  <meta name="description" content="Login or join YSE as a rider, mechanic, or admin." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="auth">
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">YSE</span>
+        <span class="brand-subtitle">Your Service Ecosystem</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#mechanics">Mechanics</a>
+        <a class="auth-link" href="auth.html">Login</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="button button-primary" href="request-help.html">Request Assistance</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="page-hero small-hero">
+      <div class="container">
+        <h1>Login or join YSE</h1>
+        <p>Access your dashboard, submit roadside requests, or manage mechanic service jobs. Pilot phase: no platform charges.</p>
+      </div>
+    </section>
+
+    <section class="container form-panel auth-container reveal">
+      <div class="auth-switcher">
+        <button class="button button-secondary auth-tab active" data-panel="login">Login</button>
+        <button class="button button-secondary auth-tab" data-panel="signup-user">User Signup</button>
+        <button class="button button-secondary auth-tab" data-panel="signup-mechanic">Mechanic Signup</button>
+      </div>
+
+      <div class="auth-panels">
+        <div class="auth-panel active" id="panel-login">
+          <form id="loginForm" class="form-grid" novalidate>
+            <div class="form-group full-width">
+              <label for="loginEmail">Email</label>
+              <input type="email" id="loginEmail" name="email" required />
+            </div>
+            <div class="form-group full-width">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" name="password" required />
+            </div>
+            <div class="form-group full-width">
+              <label for="loginRole">Login as</label>
+              <select id="loginRole" name="role" required>
+                <option value="User">User</option>
+                <option value="Mechanic">Mechanic</option>
+                <option value="Admin">Admin</option>
+              </select>
+            </div>
+            <div class="form-group full-width form-actions">
+              <button type="submit" class="button button-primary">Login</button>
+              <p class="form-note">Admin access: admin@yse.com / admin123</p>
+            </div>
+            <div class="message" id="loginMessage"></div>
+          </form>
+        </div>
+
+        <div class="auth-panel" id="panel-signup-user">
+          <form id="signupUserForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="userName">Full name</label>
+              <input type="text" id="userName" name="name" required />
+            </div>
+            <div class="form-group">
+              <label for="userPhone">Phone number</label>
+              <input type="tel" id="userPhone" name="phone" required />
+            </div>
+            <div class="form-group">
+              <label for="userEmail">Email</label>
+              <input type="email" id="userEmail" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="userPassword">Password</label>
+              <input type="password" id="userPassword" name="password" required minlength="6" />
+            </div>
+            <div class="form-group">
+              <label for="userBikeModel">Bike model</label>
+              <input type="text" id="userBikeModel" name="bikeModel" required />
+            </div>
+            <div class="form-group">
+              <label for="userVehicleNumber">Vehicle number</label>
+              <input type="text" id="userVehicleNumber" name="vehicleNumber" />
+            </div>
+            <div class="form-group full-width">
+              <label for="userLocation">Location / area</label>
+              <input type="text" id="userLocation" name="location" required />
+            </div>
+            <div class="form-group full-width form-actions">
+              <button type="submit" class="button button-primary">Create User Account</button>
+              <p class="form-note">Pilot phase: no platform fees for users or mechanics.</p>
+            </div>
+            <div class="message" id="signupUserMessage"></div>
+          </form>
+        </div>
+
+        <div class="auth-panel" id="panel-signup-mechanic">
+          <form id="signupMechanicForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="mechanicName">Full name</label>
+              <input type="text" id="mechanicName" name="name" required />
+            </div>
+            <div class="form-group">
+              <label for="mechanicPhone">Phone number</label>
+              <input type="tel" id="mechanicPhone" name="phone" required />
+            </div>
+            <div class="form-group">
+              <label for="mechanicEmail">Email</label>
+              <input type="email" id="mechanicEmail" name="email" required />
+            </div>
+            <div class="form-group">
+              <label for="mechanicPassword">Password</label>
+              <input type="password" id="mechanicPassword" name="password" required minlength="6" />
+            </div>
+            <div class="form-group">
+              <label for="garageName">Garage name</label>
+              <input type="text" id="garageName" name="garageName" required />
+            </div>
+            <div class="form-group">
+              <label for="serviceArea">Service area</label>
+              <input type="text" id="serviceArea" name="serviceArea" required />
+            </div>
+            <div class="form-group">
+              <label for="experienceYears">Years of experience</label>
+              <input type="number" id="experienceYears" name="experience" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="roadsideService">Roadside service availability</label>
+              <select id="roadsideService" name="roadsideService" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </div>
+            <fieldset class="form-group full-width checkbox-group">
+              <legend>Repair skills</legend>
+              <label><input type="checkbox" name="skills" value="Puncture" checked /> Puncture</label>
+              <label><input type="checkbox" name="skills" value="Battery" /> Battery</label>
+              <label><input type="checkbox" name="skills" value="Brake" /> Brake</label>
+              <label><input type="checkbox" name="skills" value="Chain" /> Chain</label>
+              <label><input type="checkbox" name="skills" value="Cable" /> Cable</label>
+              <label><input type="checkbox" name="skills" value="Engine" /> Engine</label>
+              <label><input type="checkbox" name="skills" value="General Service" /> General Service</label>
+            </fieldset>
+            <div class="form-group full-width form-actions">
+              <button type="submit" class="button button-primary">Create Mechanic Account</button>
+              <p class="form-note">YSE records service details to improve trust, transparency, and service quality.</p>
+            </div>
+            <div class="message" id="signupMechanicMessage"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>YSE • Your Service Ecosystem</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#mechanics">Mechanics</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

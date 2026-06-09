@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YSE | User Dashboard</title>
+  <meta name="description" content="User dashboard for YSE riders to request help, view service records, and update profile." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="user-dashboard">
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">YSE</span>
+        <span class="brand-subtitle">Your Service Ecosystem</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="index.html#home">Home</a>
+        <a href="request-help.html">Request Help</a>
+        <a href="user-dashboard.html">Dashboard</a>
+        <a class="auth-link" href="user-dashboard.html">Dashboard</a>
+        <a id="headerLogout" class="button button-secondary" href="#">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-content dashboard-shell">
+    <section class="page-hero small-hero">
+      <div class="container">
+        <h1>User Dashboard</h1>
+        <p>Welcome back to YSE. Manage requests, review service history, and update your rider profile.</p>
+      </div>
+    </section>
+
+    <section class="container dashboard-grid reveal">
+      <aside class="dashboard-nav">
+        <button class="dashboard-link active" data-target="overviewSection">Overview</button>
+        <button class="dashboard-link" data-target="requestSection">Request Help</button>
+        <button class="dashboard-link" data-target="recordsSection">Service Records</button>
+        <button class="dashboard-link" data-target="profileSection">Update Profile</button>
+      </aside>
+
+      <div class="dashboard-content">
+        <div class="panel-card panel-note">
+          <p>YSE is currently in pilot phase. No platform charges are collected from users or mechanics. Users pay labour and spare-part costs directly. YSE records service details to improve trust, transparency, and service quality.</p>
+        </div>
+
+        <section class="panel-card" id="overviewSection">
+          <div class="dashboard-welcome">
+            <div>
+              <span class="eyebadge">Hello Rider</span>
+              <h2 id="welcomeMessage">Welcome back</h2>
+              <p id="overviewDescription">Manage your bike support requests and view service history.</p>
+            </div>
+            <div class="profile-card" id="userProfileCard">
+              <h3>User profile</h3>
+              <p><strong id="userFullName">Name</strong></p>
+              <p><span id="userEmail">email@example.com</span></p>
+              <p><span id="userLocation">Area</span></p>
+              <p><span id="userBikeModel">Bike model</span></p>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <div class="metric-card">
+              <span>Total requests</span>
+              <strong id="totalRequests">0</strong>
+            </div>
+            <div class="metric-card">
+              <span>Pending</span>
+              <strong id="pendingRequests">0</strong>
+            </div>
+            <div class="metric-card">
+              <span>Assigned / In progress</span>
+              <strong id="activeRequests">0</strong>
+            </div>
+            <div class="metric-card">
+              <span>Completed</span>
+              <strong id="completedRequests">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-card hidden" id="requestSection">
+          <h2>Submit a breakdown request</h2>
+          <form id="userRequestForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="requestUserName">User name</label>
+              <input type="text" id="requestUserName" name="userName" readonly />
+            </div>
+            <div class="form-group">
+              <label for="requestPhone">Phone number</label>
+              <input type="tel" id="requestPhone" name="phone" readonly />
+            </div>
+            <div class="form-group">
+              <label for="requestBikeModel">Bike model</label>
+              <input type="text" id="requestBikeModel" name="bikeModel" readonly />
+            </div>
+            <div class="form-group">
+              <label for="requestVehicleNumber">Vehicle number</label>
+              <input type="text" id="requestVehicleNumber" name="vehicleNumber" />
+            </div>
+            <div class="form-group full-width">
+              <label for="requestLocation">Current location link</label>
+              <input type="url" id="requestLocation" name="location" placeholder="https://maps.app.goo.gl/..." required />
+            </div>
+            <div class="form-group">
+              <label for="requestArea">Area</label>
+              <input type="text" id="requestArea" name="area" required />
+            </div>
+            <div class="form-group">
+              <label for="requestIssueType">Issue type</label>
+              <select id="requestIssueType" name="issueType" required>
+                <option value="">Select issue</option>
+                <option value="Puncture">Puncture</option>
+                <option value="Battery issue">Battery issue</option>
+                <option value="Engine issue">Engine issue</option>
+                <option value="Brake issue">Brake issue</option>
+                <option value="Cable issue">Cable issue</option>
+                <option value="Chain issue">Chain issue</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="requestDescription">Issue description</label>
+              <textarea id="requestDescription" name="description" rows="5" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="requestUrgency">Urgency</label>
+              <select id="requestUrgency" name="urgency" required>
+                <option value="">Select urgency</option>
+                <option value="Emergency now">Emergency now</option>
+                <option value="Within 1 hour">Within 1 hour</option>
+                <option value="Later today">Later today</option>
+              </select>
+            </div>
+            <div class="form-group full-width form-actions">
+              <button type="submit" class="button button-primary">Submit Breakdown Request</button>
+              <p class="form-note">Requests are saved locally during the pilot phase.</p>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel-card hidden" id="recordsSection">
+          <h2>Your service records</h2>
+          <div id="recordsContainer"></div>
+        </section>
+
+        <section class="panel-card hidden" id="profileSection">
+          <h2>Update profile</h2>
+          <form id="userProfileForm" class="form-grid" novalidate>
+            <div class="form-group">
+              <label for="profileName">Full name</label>
+              <input type="text" id="profileName" name="name" required />
+            </div>
+            <div class="form-group">
+              <label for="profilePhone">Phone</label>
+              <input type="tel" id="profilePhone" name="phone" required />
+            </div>
+            <div class="form-group">
+              <label for="profileBikeModel">Bike model</label>
+              <input type="text" id="profileBikeModel" name="bikeModel" required />
+            </div>
+            <div class="form-group">
+              <label for="profileVehicleNumber">Vehicle number</label>
+              <input type="text" id="profileVehicleNumber" name="vehicleNumber" />
+            </div>
+            <div class="form-group full-width">
+              <label for="profileLocation">Location / area</label>
+              <input type="text" id="profileLocation" name="location" required />
+            </div>
+            <div class="form-group full-width form-actions">
+              <button type="submit" class="button button-primary">Save Profile</button>
+              <p class="form-note">Profile updates are saved locally and will be available on your next sign in.</p>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>YSE • Your Service Ecosystem</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="auth.html">Login</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
